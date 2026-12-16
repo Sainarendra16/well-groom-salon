@@ -79,6 +79,65 @@ const brands = [
   { name: 'IKONIC', style: 'ikonic' },
 ];
 
+const celebrityPhotos = [
+  'photo-1524504388940-b1c1722653e1',
+  'photo-1529139574466-a303027c1d8b',
+  'photo-1534528741775-53994a69da69',
+  'photo-1500648767791-00dcc994a43e',
+  'photo-1524250502761-1ac6f2e30d43',
+  'photo-1531123897727-8f129e1688ce'
+];
+
+function CelebritySpotlight() {
+  return (
+    <section className="editorial-gallery celebrity-spotlight">
+
+      <div className="editorial-heading">
+
+        <span className="eyebrow">
+          IN THE SPOTLIGHT
+        </span>
+
+        <h2>
+          CELEBRITY
+          <em>SPOTLIGHT</em>
+        </h2>
+
+        <p>Preview gallery — sample photographs.</p>
+
+      </div>
+
+      <div className="filmstrip">
+
+        <div className="filmtrack">
+
+          {[...celebrityPhotos, ...celebrityPhotos].map(
+            (id, index) => (
+
+              <div
+                className="celebrity-photo"
+                key={index}
+                aria-hidden={index >= celebrityPhotos.length}
+              >
+
+                <Photo
+                  id={id}
+                  alt="Demo portrait"
+                />
+
+              </div>
+
+            )
+          )}
+
+        </div>
+
+      </div>
+
+    </section>
+  );
+}
+
 function Products() {
   return (
     <section className="products section">
@@ -170,12 +229,23 @@ function App() {
     </section>
   );
   const contact = <section className="section contact"><div><span className="eyebrow">VISIT US</span><h2>We’d love to see you.</h2><p>{address}</p><p><a href="tel:+917995223111">+91 79952 23111</a><br /><a href="tel:+919849873999">+91 98498 73999</a></p><div className="actions"><a className="button" href={whatsapp}>WhatsApp us</a><a className="button outline" href={maps} target="_blank" rel="noreferrer">Get directions ↗</a></div></div><div className="location-panel"><span className="eyebrow">WELL GROOM FAMILY SALON</span><h3>Find us in Siripuram.</h3><p>Udyog Bhavan · Shop No. 4</p><a href={maps} className="text-link" target="_blank" rel="noreferrer">Open Google Maps ↗</a></div></section>;
-  return <><header className={page === 'home' && !scrolled && !menu ? 'transparent' : 'solid'}><a href="#/" aria-label="Well Groom home"><img
-    className="logo header-logo"
-    src="/well-groom-logo.webp"
-    alt="Well Groom Family Salon"
-  /></a><nav className={menu ? 'open' : ''}>{links.map(link => <a key={link} className={page === link.toLowerCase() ? 'active' : ''} href={route(link)}>{link}</a>)}</nav><button className="button header-book" onClick={() => book()}>Book appointment</button><button className="menu" aria-label="Toggle navigation" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? '✕' : '☰'}</button></header>
-    <main>{page === 'home' ? <><Hero book={book} />{gallery}{serviceSection}{about}{bridal}<Products /><AppointmentCTA book={() => book()} />{contact}</> : page === 'services' ? serviceSection : page === 'about' ? about : page === 'bridal' ? bridal : page === 'gallery' ? gallery : page === 'contact' ? contact : <section className="section"><h2>Page not found.</h2><a href="#/">Return home</a></section>}</main>
+  return <><header className={page === 'home' && !scrolled && !menu ? 'transparent' : 'solid'}><a href="#/" aria-label="Well Groom home"><div className="header-logo-wrapper">
+    <img
+      className="header-logo logo-light"
+      src="/well-groom-logo.webp"
+      alt="Well Groom Family Salon"
+    />
+
+    <img
+      className="header-logo logo-dark"
+      src="/well-groom-logo-dark.webp"
+      alt="Well Groom Family Salon"
+    />
+  </div></a><nav className={menu ? 'open' : ''}>{links.map(link => <a key={link} className={page === link.toLowerCase() ? 'active' : ''} href={route(link)}>{link}</a>)}</nav><button className="button header-book" onClick={() => book()}>Book appointment</button><button className="menu" aria-label="Toggle navigation" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? '✕' : '☰'}</button></header>
+    <main>{page === 'home' ? <><Hero book={book} />
+      {gallery}
+      <CelebritySpotlight />
+      {serviceSection}{about}{bridal}<Products /><AppointmentCTA book={() => book()} />{contact}</> : page === 'services' ? serviceSection : page === 'about' ? about : page === 'bridal' ? bridal : page === 'gallery' ? gallery : page === 'contact' ? contact : <section className="section"><h2>Page not found.</h2><a href="#/">Return home</a></section>}</main>
     <footer><div><img className="logo" src="/logo.jpg" alt="Well Groom" /><p>Hair. Skin. Makeup. Personal style.</p></div><div><h4>Explore</h4>{links.map(link => <a key={link} href={route(link)}>{link}</a>)}</div><div><h4>Contact</h4><p>{address}</p><a href="tel:+917995223111">+91 79952 23111</a><a href="tel:+919849873999">+91 98498 73999</a><a href={instagram}>Instagram ↗</a><a href="https://wa.me/919849873999">Alternate WhatsApp ↗</a></div><small className="copyright">© {new Date().getFullYear()} Well Groom Family Salon. All rights reserved. · Demo imagery for inspiration.</small></footer>
     <div className="mobile-bar"><a href="tel:+917995223111">Call</a><a href={whatsapp}>WhatsApp</a><a href={maps}>Directions</a><button onClick={() => book()}>Book now</button></div>
     {booking && <div className="overlay" onClick={() => setBooking(false)}><section className="modal" role="dialog" aria-modal="true" aria-label="Request appointment" onClick={e => e.stopPropagation()}><button className="close" onClick={() => setBooking(false)} aria-label="Close">✕</button><span className="eyebrow">YOUR NEXT VISIT</span><h2>Book an appointment.</h2><p>Send your preferred time to our team. Your booking is confirmed only by the salon.</p><form onSubmit={e => { e.preventDefault(); const data = new FormData(e.currentTarget); const message = `Hello Well Groom, I would like to request an appointment.\nName: ${data.get('name')}\nMobile: ${data.get('phone')}\nService: ${data.get('service')}\nDate: ${data.get('date')}\nTime: ${data.get('time')}\nNotes: ${data.get('notes') || '-'}\nPlease confirm availability.`; window.location.href = `${whatsapp}?text=${encodeURIComponent(message)}`; }}><label>Name<input name="name" required autoComplete="name" /></label><label>Mobile number<input name="phone" type="tel" required pattern="[0-9+ ()-]{10,16}" autoComplete="tel" /></label><label>Service<select name="service" required defaultValue={selected}><option value="">Choose service</option>{services.map(s => <optgroup key={s.name} label={s.name}><option>{s.name}</option>{s.items.map(i => <option key={i}>{i}</option>)}</optgroup>)}</select></label><div className="form-row"><label>Preferred date<input type="date" name="date" min={new Date().toLocaleDateString('en-CA')} required /></label><label>Preferred time<input type="time" name="time" required /></label></div><label>Notes<textarea name="notes" rows={2} /></label><small>Your details will be shared with the salon via WhatsApp when you send the message.</small><button className="button" type="submit">Continue to WhatsApp ↗</button></form></section></div>}

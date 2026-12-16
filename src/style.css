@@ -1302,31 +1302,75 @@ header.solid .header-logo {
 }
 
 /* =========================================
-   PREMIUM BLACK HEADER ON SCROLL
+   PREMIUM WHITE STICKY HEADER
 ========================================= */
 
 header {
   transition:
     background-color 0.35s ease,
-    box-shadow 0.35s ease,
-    color 0.35s ease;
+    color 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
-/* Solid black header after scrolling */
+/* White background after scrolling */
 
 header.solid,
 header.scrolled {
-  background: #080808 !important;
-  color: #ffffff !important;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: #ffffff !important;
+  color: #111111 !important;
+  border-bottom: 1px solid #eeeeee;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
 }
 
-/* Navigation text */
+/* Header logo container */
+
+.header-logo-wrapper {
+  display: flex;
+  align-items: center;
+  background: transparent;
+}
+
+/* Logo sizing */
+
+.header-logo-wrapper .header-logo {
+  width: 190px;
+  height: auto;
+  object-fit: contain;
+  background: transparent !important;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  filter: none !important;
+}
+
+/* Default logo over hero banner */
+
+.header-logo-wrapper .logo-light {
+  display: block;
+}
+
+.header-logo-wrapper .logo-dark {
+  display: none;
+}
+
+/* Change logo after scrolling */
+
+header.solid .logo-light,
+header.scrolled .logo-light {
+  display: none;
+}
+
+header.solid .logo-dark,
+header.scrolled .logo-dark {
+  display: block;
+}
+
+/* Black navigation text */
 
 header.solid nav a,
 header.scrolled nav a {
-  color: #ffffff !important;
+  color: #111111 !important;
 }
 
 /* Active and hover navigation */
@@ -1338,42 +1382,273 @@ header.scrolled nav a:hover {
   color: #e52535 !important;
 }
 
-/* Original transparent logo */
-
-header.solid .header-logo,
-header.scrolled .header-logo {
-  background: transparent !important;
-  filter: none !important;
-  box-shadow: none !important;
-}
-
 /* Appointment button */
 
 header.solid .book-btn,
 header.scrolled .book-btn {
-  background: #ffffff !important;
-  color: #080808 !important;
+  background: #080808 !important;
+  color: #ffffff !important;
 }
 
 /* Mobile menu icon */
 
 header.solid .menu-toggle,
 header.scrolled .menu-toggle {
-  color: #ffffff !important;
+  color: #111111 !important;
 }
 
-/* Mobile header */
+/* Tablet view */
+
+@media (max-width: 1024px) {
+  .header-logo-wrapper .header-logo {
+    width: 165px;
+  }
+}
+
+/* Mobile view */
+
+@media (max-width: 768px) {
+  .header-logo-wrapper .header-logo {
+    width: 145px;
+    max-height: 52px;
+  }
+}
+
+/* Small mobile screens */
+
+@media (max-width: 380px) {
+  .header-logo-wrapper .header-logo {
+    width: 125px;
+  }
+}
+
+/* =========================================
+   CELEBRITY SPOTLIGHT
+========================================= */
+
+.celebrity-spotlight {
+  background: #090909;
+  color: #ffffff;
+  padding: 85px 0 75px;
+  border-top: 1px solid #292929;
+  overflow: hidden;
+}
+
+/* Section heading */
+
+.celebrity-spotlight .editorial-heading {
+  padding: 0 3.2%;
+  margin-bottom: 45px;
+}
+
+.celebrity-spotlight .eyebrow {
+  color: #aaaaaa;
+  font-size: 12px;
+  letter-spacing: 4px;
+}
+
+.celebrity-spotlight h2 {
+  font-size: clamp(42px, 5vw, 82px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  color: #ffffff;
+}
+
+.celebrity-spotlight h2 em {
+  display: block;
+  font-style: italic;
+  font-weight: 300;
+  margin-top: 8px;
+}
+
+/* Demo image notice */
+
+.celebrity-spotlight .editorial-heading p {
+  font-size: 12px;
+  color: #aaaaaa;
+}
+
+/* Celebrity image gallery */
+
+.celebrity-spotlight .filmstrip {
+  overflow: hidden;
+  width: 100%;
+}
+
+.celebrity-spotlight .filmtrack {
+  display: flex;
+  width: max-content;
+  gap: 6px;
+  padding-right: 6px;
+  animation: celebrityMove 45s linear infinite;
+}
+
+.celebrity-photo {
+  width: 265px;
+  height: 350px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #181818;
+}
+
+.celebrity-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.5s ease;
+}
+
+/* Hover effect */
+
+.celebrity-photo:hover img {
+  transform: scale(1.05);
+}
+
+.celebrity-spotlight .filmstrip:hover .filmtrack {
+  animation-play-state: paused;
+}
+
+/* Automatic horizontal scrolling */
+
+@keyframes celebrityMove {
+
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+
+}
+
+/* Tablet view */
+
+@media (max-width: 1024px) {
+
+  .celebrity-photo {
+    width: 230px;
+    height: 310px;
+  }
+
+}
+
+/* Mobile view */
 
 @media (max-width: 768px) {
 
-  header.solid,
-  header.scrolled {
-    background: #080808 !important;
+  .celebrity-spotlight {
+    padding: 50px 0 40px;
   }
 
-  header .header-logo {
-    width: 145px;
-    height: auto;
-    object-fit: contain;
+  .celebrity-spotlight .editorial-heading {
+    padding: 0 20px;
+    margin-bottom: 28px;
   }
+
+  .celebrity-spotlight h2 {
+    font-size: clamp(34px, 10vw, 48px);
+    letter-spacing: -1px;
+  }
+
+  .celebrity-photo {
+    width: 175px;
+    height: 240px;
+    border-radius: 8px;
+  }
+
+  .celebrity-spotlight .filmstrip {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .celebrity-spotlight .filmtrack {
+    animation: none;
+  }
+
+  .celebrity-photo[aria-hidden="true"] {
+    display: none;
+  }
+
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .celebrity-spotlight .filmtrack {
+    animation: none;
+  }
+
+  .celebrity-spotlight .filmstrip {
+    overflow-x: auto;
+  }
+
+  .celebrity-photo[aria-hidden="true"] {
+    display: none;
+  }
+
+}
+
+/* =========================================
+   OUR CLIENTS - MOBILE AUTO SCROLL
+========================================= */
+
+@media (max-width: 768px) {
+
+  .editorial-gallery:not(.celebrity-spotlight) .filmstrip {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .editorial-gallery:not(.celebrity-spotlight) .filmtrack {
+    display: flex;
+    width: max-content;
+    animation: clientsMobileScroll 35s linear infinite;
+    animation-play-state: running;
+    will-change: transform;
+  }
+
+  .editorial-gallery:not(.celebrity-spotlight) .filmtrack>* {
+    flex-shrink: 0;
+  }
+
+  .editorial-gallery:not(.celebrity-spotlight) .filmtrack>[aria-hidden="true"] {
+    display: revert;
+  }
+
+  .editorial-gallery:not(.celebrity-spotlight) .filmstrip:hover .filmtrack {
+    animation-play-state: running;
+  }
+
+}
+
+@keyframes clientsMobileScroll {
+
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+
+}
+
+/* Respect reduced motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .editorial-gallery:not(.celebrity-spotlight) .filmtrack {
+    animation: none;
+  }
+
+  .editorial-gallery:not(.celebrity-spotlight) .filmstrip {
+    overflow-x: auto;
+  }
+
 }
