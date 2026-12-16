@@ -1652,3 +1652,69 @@ header.scrolled .menu-toggle {
   }
 
 }
+
+/* =========================================
+   GALLERY OPPOSITE SCROLL DIRECTIONS
+========================================= */
+
+@media (max-width: 768px) {
+
+  /* Top row: right to left */
+
+  .editorial-gallery:not(.celebrity-spotlight) .filmtrack {
+    animation-direction: normal;
+  }
+
+  /* Bottom row: left to right */
+
+  .editorial-gallery:not(.celebrity-spotlight) .filmtrack.reverse {
+    animation-direction: reverse;
+  }
+
+}
+
+/* Celebrity Spotlight - Mobile Auto Scroll */
+
+@media (max-width: 768px) {
+
+  .celebrity-spotlight .filmstrip {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .celebrity-spotlight .filmtrack {
+    display: flex;
+    width: max-content;
+    animation: celebrityMove 35s linear infinite;
+    animation-direction: normal;
+    animation-play-state: running;
+    will-change: transform;
+  }
+
+  .celebrity-photo[aria-hidden="true"] {
+    display: block;
+  }
+
+  .celebrity-spotlight .filmstrip:hover .filmtrack {
+    animation-play-state: running;
+  }
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .celebrity-spotlight .filmtrack {
+    animation: none;
+  }
+
+  .celebrity-spotlight .filmstrip {
+    overflow-x: auto;
+  }
+
+  .celebrity-photo[aria-hidden="true"] {
+    display: none;
+  }
+
+}
